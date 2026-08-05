@@ -22,7 +22,7 @@ jobs:
 
       - name: Copy Website Files
         run: |
-          scp -r * ${{ secrets.EC2_USERNAME }}@${{ secrets.EC2_HOST }}:/var/www/html/
+         scp -o StrictHostKeyChecking=no -r ./* ${{ secrets.EC2_USERNAME }}@${{ secrets.EC2_HOST }}:/var/www/html/
 
       - name: Deployment Successful
         run: echo "Website deployed successfully!"
