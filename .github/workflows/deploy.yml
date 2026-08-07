@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 jobs:
   deploy:
@@ -22,7 +23,9 @@ jobs:
 
       - name: Copy Website Files
         run: |
-         scp -o StrictHostKeyChecking=no -r ./* ${{ secrets.EC2_USERNAME }}@${{ secrets.EC2_HOST }}:/var/www/html/
+          scp -o StrictHostKeyChecking=no -i ~/.ssh/id_rsa -r \
+          index.html about.html contact.html css js \
+          ${{ secrets.EC2_USERNAME }}@${{ secrets.EC2_HOST }}:/var/www/html/
 
       - name: Deployment Successful
         run: echo "Website deployed successfully!"
